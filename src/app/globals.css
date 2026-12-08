@@ -540,15 +540,16 @@ a:hover {
 
 
 .testimonials-grid {
-  column-count: 3;
-  column-gap: 2rem;
+  /* CSS grid, not multi-column: Safari makes animated cards vanish inside columns */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  align-items: start;
 }
 
 .testimonial-card {
-  break-inside: avoid; /* prevents a card splitting across columns */
-  margin-bottom: 2rem;
-  display: inline-block; /* fixes a Safari rendering quirk */
   width: 100%;
+  -webkit-backface-visibility: hidden;
     background: var(--color-card);
   padding: 2rem;
   border-radius: 28px;
@@ -584,10 +585,10 @@ a:hover {
 .testimonial-card:nth-child(even)::after  { left: auto; right: 35px; border-width: 14px 4px 0 20px; }
 
 @media (max-width: 900px) {
-  .testimonials-grid { column-count: 2; }
+  .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 600px) {
-  .testimonials-grid { column-count: 1; }
+  .testimonials-grid { grid-template-columns: 1fr; }
 }
 
 /* .testimonials-grid {

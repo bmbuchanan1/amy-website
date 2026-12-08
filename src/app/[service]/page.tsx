@@ -112,6 +112,15 @@ export default async function ServicePage({ params }: PageProps) {
         </ul>
       </section>
 
+      {service.notFor && (
+        <section className="service-section">
+          <h2>Who this is not for</h2>
+          <ul className="service-list">
+            {service.notFor.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </section>
+      )}
+
       <section className="service-section">
         <h2>What sessions look like</h2>
         <p>{service.sessions}</p>
